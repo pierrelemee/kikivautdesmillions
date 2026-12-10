@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StageBackdrop } from "@/components/StageBackdrop";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body>
+        <StageBackdrop />
+        {children}
+      </body>
     </html>
   );
 }

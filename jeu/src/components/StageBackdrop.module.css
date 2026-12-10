@@ -1,0 +1,156 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Mur de LED : grille de points qui s'estompe vers les bords */
+.ledWall {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(125, 170, 255, 0.28) 1px, transparent 1.7px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 38%, #000 10%, transparent 75%);
+  animation: shimmer 6s ease-in-out infinite;
+}
+
+/* Halo concentrique derrière la question */
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(120vw, 1400px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, transparent 45%),
+    repeating-radial-gradient(circle, transparent 0 58px, rgba(96, 165, 250, 0.07) 59px 61px, transparent 62px 120px);
+  mask-image: radial-gradient(circle, #000 25%, transparent 68%);
+}
+
+/* Faisceaux de projecteurs qui balayent la scène */
+.beam {
+  --from: -15deg;
+  --to: 15deg;
+  --color: rgba(147, 197, 253, 0.32);
+  position: absolute;
+  top: -12vh;
+  width: clamp(140px, 22vw, 360px);
+  height: 125vh;
+  margin-left: calc(clamp(140px, 22vw, 360px) / -2);
+  background: linear-gradient(to bottom, var(--color), transparent 85%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  animation: sweep 11s ease-in-out infinite alternate;
+}
+
+.beamViolet {
+  --color: rgba(196, 181, 253, 0.24);
+  animation-duration: 14s;
+}
+
+/* Sol de la scène */
+.floor {
+  position: absolute;
+  left: 50%;
+  bottom: 4vh;
+  width: max(110vw, 900px);
+  transform: translateX(-50%);
+}
+
+.ring,
+.ringCore {
+  fill: none;
+  stroke: #60a5fa;
+  stroke-width: 2;
+  opacity: 0.35;
+  animation: glow 4s ease-in-out infinite;
+}
+
+.ringCore {
+  stroke: #facc15;
+  stroke-width: 3;
+  opacity: 0.5;
+}
+
+.ringDelay1 {
+  animation-delay: -1.3s;
+}
+
+.ringDelay2 {
+  animation-delay: -2.6s;
+}
+
+/* Public au premier plan */
+.audience {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22vh;
+  min-height: 120px;
+}
+
+.backRow path {
+  fill: #050b26;
+  stroke: rgba(96, 165, 250, 0.22);
+  stroke-width: 1.5;
+}
+
+.frontRow path {
+  fill: #01030f;
+  stroke: rgba(96, 165, 250, 0.3);
+  stroke-width: 1.5;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 50%, rgba(1, 3, 15, 0.85) 100%);
+}
+
+@keyframes sweep {
+  from {
+    transform: rotate(var(--from));
+  }
+  to {
+    transform: rotate(var(--to));
+  }
+}
+
+@keyframes glow {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes shimmer {
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 640px) {
+  .audience {
+    height: 14vh;
+    opacity: 0.8;
+  }
+
+  .beam {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledWall,
+  .beam,
+  .ring,
+  .ringCore {
+    animation: none;
+  }
+}

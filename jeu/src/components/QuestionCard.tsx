@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { nextQuestion, submitAnswer } from "@/app/actions";
 import type { AnswerResult, PublicQuestion } from "@/lib/types";
+import { CandidateBadge } from "./CandidateBadge";
 import styles from "./QuestionCard.module.css";
 
 const SUSPENSE_MS = 3000;
@@ -65,7 +66,7 @@ export function QuestionCard({ initialQuestion }: { initialQuestion: PublicQuest
 
   return (
     <section className={styles.card} aria-live="polite">
-      <p className={styles.level}>Palier {question.difficulty}</p>
+      <CandidateBadge level={question.difficulty} />
       <h1 className={styles.prompt}>{question.prompt}</h1>
 
       <ol className={styles.answers}>

@@ -33,11 +33,13 @@ body {
 }
 
 .stage {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1rem;
+  padding: 2rem 1rem 14vh;
 }
 
 .stage-loading {

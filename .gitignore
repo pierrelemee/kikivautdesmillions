@@ -49,3 +49,4 @@ next-env.d.ts
 
 # certificats locaux mkcert
 /traefik/certs/
+jeu/public/avatars/*
