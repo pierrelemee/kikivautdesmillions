@@ -1,0 +1,10 @@
+# Certificat local généré par mkcert (voir README).
+tls:
+  certificates:
+    - certFile: /etc/traefik/certs/kikivautdesmillions.dev.pem
+      keyFile: /etc/traefik/certs/kikivautdesmillions.dev-key.pem
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /etc/traefik/certs/kikivautdesmillions.dev.pem
+        keyFile: /etc/traefik/certs/kikivautdesmillions.dev-key.pem

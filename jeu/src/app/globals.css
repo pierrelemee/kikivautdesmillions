@@ -1,0 +1,45 @@
+:root {
+  --bg-center: #0b1a4a;
+  --bg-edge: #02061a;
+  --frame: #60a5fa;
+  --frame-dim: #1e3a8a;
+  --text: #f1f5f9;
+  --muted: #cbd5e1;
+  --gold: #facc15;
+  --orange: #f59e0b;
+  --green: #16a34a;
+  --red: #dc2626;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  background: radial-gradient(ellipse at 50% 30%, var(--bg-center) 0%, var(--bg-edge) 75%) fixed;
+  background-color: var(--bg-edge);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.stage-loading {
+  color: var(--muted);
+}

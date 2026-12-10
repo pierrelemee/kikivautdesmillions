@@ -1,0 +1,33 @@
+name: kikivautdesmillions
+
+services:
+  traefik:
+    image: traefik:v3.6
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.file.filename=/etc/traefik/dynamic.yml
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro
+      - ./traefik/certs:/etc/traefik/certs:ro
+    restart: unless-stopped
+
+  jeu:
+    build:
+      context: .
+      dockerfile: jeu/Dockerfile
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.jeu.rule=Host(`kikivautdesmillions.dev`)
+      - traefik.http.routers.jeu.entrypoints=websecure
+      - traefik.http.routers.jeu.tls=true
+      - traefik.http.services.jeu.loadbalancer.server.port=3000
+    restart: unless-stopped
